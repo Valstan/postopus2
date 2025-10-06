@@ -1,0 +1,19 @@
+# SSH конфигурация для Postopus2 VPS
+# Добавьте эти строки в файл ~/.ssh/config (Linux/macOS) или C:\Users\YourName\.ssh\config (Windows)
+
+Host postopus2-vps
+    HostName 217.107.34.231
+    Port 49290
+    User root
+    # Опционально: укажите путь к приватному ключу, если используете ключи вместо пароля
+    # IdentityFile ~/.ssh/postopus2_key
+    # Для использования пароля (как у вас сейчас)
+    PreferredAuthentications password
+    PubkeyAuthentication no
+    # Настройки для стабильного соединения
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+    TCPKeepAlive yes
+    # Настройки для работы с Cursor
+    RemoteCommand cd /opt/postopus2
+    RequestTTY yes

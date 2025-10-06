@@ -1,0 +1,15 @@
+Host postopus2-vps
+    HostName 217.107.34.231
+    Port 49290
+    User root
+    PreferredAuthentications password
+    PubkeyAuthentication no
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+    TCPKeepAlive yes
+    RemoteCommand cd /opt/projects/postopus2
+    RequestTTY yes
+    IdentityFile ~/.ssh/id_rsa
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+

@@ -1,0 +1,69 @@
+# Postopus2 Quick Setup
+# Быстрая настройка VPS сервера
+
+echo "🚀 Postopus2 Quick Setup"
+echo "========================"
+echo ""
+echo "Данные для подключения:"
+echo "Host: 217.107.34.231"
+echo "Port: 49290"
+echo "User: root"
+echo "Password: Nitro@1941"
+echo ""
+echo "Выполните следующие команды на сервере:"
+echo ""
+
+echo "# 1. Подключитесь к серверу"
+echo "ssh -p 49290 root@217.107.34.231"
+echo ""
+
+echo "# 2. Обновите систему"
+echo "apt update && apt upgrade -y"
+echo ""
+
+echo "# 3. Установите необходимые пакеты"
+echo "apt install -y curl wget git vim htop tree unzip software-properties-common apt-transport-https ca-certificates gnupg lsb-release"
+echo ""
+
+echo "# 4. Установите Docker"
+echo "curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg"
+echo "echo 'deb [arch=\$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \$(lsb_release -cs) stable' | tee /etc/apt/sources.list.d/docker.list > /dev/null"
+echo "apt update"
+echo "apt install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin"
+echo ""
+
+echo "# 5. Установите Docker Compose"
+echo "curl -L 'https://github.com/docker/compose/releases/latest/download/docker-compose-\$(uname -s)-\$(uname -m)' -o /usr/local/bin/docker-compose"
+echo "chmod +x /usr/local/bin/docker-compose"
+echo ""
+
+echo "# 6. Создайте структуру директорий"
+echo "mkdir -p /opt/postopus2"
+echo "mkdir -p /opt/postopus2/{data,logs,backups,configs}"
+echo "mkdir -p /opt/postopus2/data/{postgres,redis,uploads}"
+echo "mkdir -p /opt/postopus2/logs/{app,nginx,monitoring}"
+echo "mkdir -p /opt/postopus2/backups/{db,files}"
+echo "mkdir -p /opt/postopus2/configs/{nginx,postgres,ssl,monitoring}"
+echo ""
+
+echo "# 7. Установите Ollama для ИИ"
+echo "curl -fsSL https://ollama.ai/install.sh | sh"
+echo ""
+
+echo "# 8. Настройте firewall"
+echo "ufw allow 22/tcp"
+echo "ufw allow 80/tcp"
+echo "ufw allow 443/tcp"
+echo "ufw allow 49290/tcp"
+echo "ufw --force enable"
+echo ""
+
+echo "# 9. Создайте Docker сеть"
+echo "docker network create postopus-network"
+echo ""
+
+echo "После выполнения всех команд:"
+echo "1. Скопируйте файлы проекта в /opt/postopus2/"
+echo "2. Настройте .env файл"
+echo "3. Запустите проект: docker-compose up -d"
+echo "4. Загрузите ИИ модель: ollama pull qwen2.5:7b"
